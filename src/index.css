@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0f0f13;
+  --color-bg2: #16161d;
+  --color-bg3: #1e1e28;
+  --color-bg4: #25252f;
+  --color-border: #2e2e3a;
+  --color-border2: #3a3a48;
+  --color-text: #f0f0f5;
+  --color-text2: #a0a0b8;
+  --color-text3: #65657a;
+  --color-accent: #7c6ef8;
+  --color-accent2: #9d91fa;
+  --color-accent-bg: #1e1a3a;
+  --color-gold: #f5c842;
+  --color-gold-bg: #2a2410;
+  --color-green: #3ecf8e;
+  --color-green-bg: #0e2b1e;
+  --color-red: #f06060;
+  --color-red-bg: #2a1010;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+  }
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid theme('colors.border2');
+  border-top-color: theme('colors.accent');
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border2 rounded-full;
+}
+
